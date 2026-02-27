@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Converter Pro - Convierte y Optimiza tus Imágenes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🖼️ Image Converter Pro</h1>
+        <p class="subtitle">Convierte, redimensiona y optimiza tus imágenes en segundos</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tabs Navigation -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="convert">
+          <span class="icon">🔄</span> Convertir
+        </button>
+        <button class="tab-btn" data-tab="resize">
+          <span class="icon">📐</span> Redimensionar
+        </button>
+        <button class="tab-btn" data-tab="rotate">
+          <span class="icon">🔁</span> Rotar
+        </button>
+        <button class="tab-btn" data-tab="crop">
+          <span class="icon">✂️</span> Recortar
+        </button>
+      </div>
+
+      <!-- TAB: Convert -->
+      <div id="convert" class="tab-content active">
+        <div class="card">
+          <h2>Convertir Formato de Imagen</h2>
+          <form id="convertForm" class="form-group">
+            <div class="input-group">
+              <label for="convertImage">Selecciona una imagen:</label>
+              <input type="file" id="convertImage" name="image" accept="image/*" required>
+              <span class="file-info">Soporta JPEG, PNG, WebP, GIF</span>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="convertFormat">Formato destino:</label>
+                <select id="convertFormat" name="format">
+                  <option value="webp">WebP (Recomendado)</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                  <option value="avif">AVIF</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="convertQuality">Calidad: <span id="qualityValue">80</span>%</label>
+                <input type="range" id="convertQuality" name="quality" min="1" max="100" value="80">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="icon">⚡</span> Convertir Imagen
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB: Resize -->
+      <div id="resize" class="tab-content">
+        <div class="card">
+          <h2>Redimensionar Imagen</h2>
+          <form id="resizeForm" class="form-group">
+            <div class="input-group">
+              <label for="resizeImage">Selecciona una imagen:</label>
+              <input type="file" id="resizeImage" name="image" accept="image/*" required>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="resizeWidth">Ancho (px):</label>
+                <input type="number" id="resizeWidth" name="width" placeholder="800" min="1">
+              </div>
+              <div class="input-group">
+                <label for="resizeHeight">Alto (px):</label>
+                <input type="number" id="resizeHeight" name="height" placeholder="600" min="1">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="resizeFit">Modo de ajuste:</label>
+                <select id="resizeFit" name="fit">
+                  <option value="cover">Cover (rellenar)</option>
+                  <option value="contain">Contain (encajar)</option>
+                  <option value="fill">Fill (estirar)</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="resizeFormat">Formato:</label>
+                <select id="resizeFormat" name="format">
+                  <option value="webp">WebP</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="icon">⚡</span> Redimensionar
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB: Rotate -->
+      <div id="rotate" class="tab-content">
+        <div class="card">
+          <h2>Rotar Imagen</h2>
+          <form id="rotateForm" class="form-group">
+            <div class="input-group">
+              <label for="rotateImage">Selecciona una imagen:</label>
+              <input type="file" id="rotateImage" name="image" accept="image/*" required>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="rotateAngle">Ángulo de rotación:</label>
+                <select id="rotateAngle" name="angle">
+                  <option value="90">90°</option>
+                  <option value="180">180°</option>
+                  <option value="270">270°</option>
+                  <option value="-90">-90°</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="rotateFormat">Formato:</label>
+                <select id="rotateFormat" name="format">
+                  <option value="webp">WebP</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="icon">⚡</span> Rotar Imagen
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB: Crop -->
+      <div id="crop" class="tab-content">
+        <div class="card">
+          <h2>Recortar Imagen</h2>
+          <form id="cropForm" class="form-group">
+            <div class="input-group">
+              <label for="cropImage">Selecciona una imagen:</label>
+              <input type="file" id="cropImage" name="image" accept="image/*" required>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="cropLeft">Izquierda (px):</label>
+                <input type="number" id="cropLeft" name="left" placeholder="0" min="0" value="0">
+              </div>
+              <div class="input-group">
+                <label for="cropTop">Arriba (px):</label>
+                <input type="number" id="cropTop" name="top" placeholder="0" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label for="cropWidth">Ancho (px):</label>
+                <input type="number" id="cropWidth" name="width" placeholder="800" min="1" required>
+              </div>
+              <div class="input-group">
+                <label for="cropHeight">Alto (px):</label>
+                <input type="number" id="cropHeight" name="height" placeholder="600" min="1" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <span class="icon">⚡</span> Recortar Imagen
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="results" class="results-section" style="display: none;">
+        <div class="card">
+          <h3>📊 Resultado</h3>
+          <div id="resultContent"></div>
+          <button id="closeResults" class="btn btn-secondary">Cerrar</button>
+        </div>
+      </div>
+
+      <!-- Info Section -->
+      <div class="card info-card">
+        <h3>ℹ️ Información sobre la aplicación</h3>
+        <ul>
+          <li><strong>Convertir:</strong> Cambia el formato de tu imagen a WebP, JPEG, PNG o AVIF</li>
+          <li><strong>Redimensionar:</strong> Ajusta el tamaño de la imagen manteniendo o forzando proporciones</li>
+          <li><strong>Rotar:</strong> Gira la imagen 90°, 180°, 270° o -90°</li>
+          <li><strong>Recortar:</strong> Extrae una región específica de la imagen</li>
+          <li><strong>Optimización:</strong> Todos los formatos se comprimen automáticamente para web</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="spinner"></div>
+        <p>Procesando imagen...</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy;Claude Haiku 4.5 | 2024 Image Converter Pro. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
