@@ -50,6 +50,23 @@ npm run dev
 5. Haz clic en el botón de proceso
 6. Descarga la imagen procesada
 
+## 🌐 Despliegue en GitHub Pages
+
+La rama **`github-pages`** publica el contenido de **`public/`** como sitio estático mediante **GitHub Actions** (workflow `.github/workflows/deploy-pages.yml`).
+
+- En esta rama, `public/script.js` procesa las imágenes **en el navegador** (Canvas). GitHub Pages no ejecuta Node ni Sharp.
+- Cada **push a `github-pages`** dispara el despliegue.
+
+### Activar Pages
+
+1. En el repositorio: **Settings** → **Pages** → **Build and deployment** → **Source: GitHub Actions**.
+2. Asegúrate de que la rama **`github-pages`** está en GitHub y espera a que el workflow **Deploy GitHub Pages** termine.
+3. La URL del proyecto suele ser `https://<usuario>.github.io/<repositorio>/`.
+
+`server.js` y la API REST siguen en el repositorio para quien quiera usar **Sharp en local** con `npm start`; la UI desplegada en Pages **no** las usa.
+
+**Limitaciones en el cliente:** los GIF usan solo el primer fotograma; **AVIF** depende del soporte del navegador.
+
 ## 🏗️ Estructura del Proyecto
 
 ```
